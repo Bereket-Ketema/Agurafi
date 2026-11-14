@@ -6,6 +6,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
 import { VideoShowcase } from "@/components/video-showcase"
+import { videos } from "@/data/videos"
 import { aboutHighlights, teamMembers } from "@/lib/data"
 
 export const metadata: Metadata = {
@@ -409,7 +410,7 @@ export default function AboutPage() {
         </section>
 
         {/* Real Work in Motion / Production Showcase */}
-        <VideoShowcase />
+        <VideoShowcase items={videos} />
 
         {/* Team Showcase */}
         <section className="relative py-14 lg:py-20 overflow-hidden border-t border-white/5">

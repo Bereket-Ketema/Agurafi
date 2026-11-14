@@ -2,20 +2,37 @@
 
 import { useState, useRef } from "react"
 import Image from "next/image"
-import { Play, Pause, Volume2, VolumeX, Clapperboard, Share2, Sparkles, CheckCircle2 } from "lucide-react"
+import Link from "next/link"
+import { Play, Volume2, VolumeX, Clapperboard, Share2, Sparkles, ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/reveal"
+import { videos, type Video } from "@/data/videos"
 
-interface VideoCardProps {
+export interface VideoCardProps {
   src: string
-  poster: string
-  tag: string
+  poster?: string
+  tag?: string
   title: string
-  description: string
-  clientContext: string
-  icon: typeof Clapperboard
+  description?: string
+  clientContext?: string
+  icon?: typeof Clapperboard
 }
 
-function VideoCard({ src, poster, tag, title, description, clientContext, icon: Icon }: VideoCardProps) {
+export function VideoCard({
+  src,
+  poster,
+  tag = "Creative Production",
+  title,
+  clientContext = "Agurafi Production Showcase",
+  icon,
+}: VideoCardProps) {
+  const Icon =
+    icon ||
+    (tag?.toLowerCase().includes("creator") || tag?.toLowerCase().includes("social")
+      ? Share2
+      : tag?.toLowerCase().includes("creative")
+        ? Sparkles
+        : Clapperboard)
+
   const videoRef = useRef<HTMLVideoElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
@@ -37,6 +54,8 @@ function VideoCard({ src, poster, tag, title, description, clientContext, icon: 
     videoRef.current.muted = !isMuted
     setIsMuted(!isMuted)
   }
+
+  const effectivePoster = poster || src.replace(/\.[^/.]+$/, ".jpg")
 
   return (
     <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-[#0a352f]/90 to-[#041d19]/95 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
@@ -62,7 +81,7 @@ function VideoCard({ src, poster, tag, title, description, clientContext, icon: 
         <video
           ref={videoRef}
           src={src}
-          poster={poster}
+          poster={effectivePoster}
           playsInline
           loop
           muted={isMuted}
@@ -119,7 +138,9 @@ function VideoCard({ src, poster, tag, title, description, clientContext, icon: 
   )
 }
 
-export function VideoShowcase() {
+export function VideoShowcase({ items = videos }: { items?: Video[] } = {}) {
+  const displayVideos = (items || videos).slice(0, 4)
+
   return (
     <section id="work-in-action" className="relative py-20 lg:py-28 overflow-hidden border-t border-white/5">
       {/* Dynamic Background Image & Subtle 3D Logo Watermark */}
@@ -160,58 +181,30 @@ export function VideoShowcase() {
         </Reveal>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 max-w-7xl mx-auto">
-          {/* Video 1: New Essential Video 1 (AGM C11) */}
-          <Reveal delay={40}>
-            <VideoCard
-              src="/video/AGM C11.mp4"
-              poster="/video/c11-poster.jpg"
-              tag="Commercial Production"
-              title="Brand Story & Visual Campaign"
-              description="High-impact brand commercial with cinematic color grading, sound design, and rhythm-matched motion pacing."
-              clientContext="Signature Brand Commercial & Visual Campaign"
-              icon={Clapperboard}
-            />
-          </Reveal>
-
-          {/* Video 2: New Essential Video 2 (AGM C12) */}
-          <Reveal delay={80}>
-            <VideoCard
-              src="/video/AGM C12.mp4"
-              poster="/video/c12-poster.jpg"
-              tag="Creative Direction"
-              title="High-Energy Digital Promo"
-              description="Engaging commercial spot engineered for social-first audience retention with dynamic typography and punchy transitions."
-              clientContext="Promotional Commercial & Social Rollout"
-              icon={Sparkles}
-            />
-          </Reveal>
-
-          {/* Video 3: Former Video 1 (AGM C30) */}
-          <Reveal delay={120}>
-            <VideoCard
-              src="/video/AGM C30.mp4"
-              poster="/video/c30-poster.jpg"
-              tag="Event & Broadcast"
-              title="On-Site Production & Event Filming"
-              description="Live multi-camera broadcast coverage and high-energy stage videography executed on-location by the Agurafi production team."
-              clientContext="Live Corporate Summit & Brand Activation Coverage"
-              icon={Clapperboard}
-            />
-          </Reveal>
-
-          {/* Video 4: Former Video 2 (AGM C31) */}
-          <Reveal delay={160}>
-            <VideoCard
-              src="/video/AGM C31.mp4"
-              poster="/video/c31-poster.jpg"
-              tag="Social & Creator"
-              title="Viral Short-Form & Creator Content"
-              description="Platform-native TikTok and Instagram Reels engineered with creator chemistry, conversational hooks, and dynamic Ethiopian captions."
-              clientContext="Organic Social Campaign: 'POV: We Handle Your Social Media'"
-              icon={Share2}
-            />
-          </Reveal>
+          {displayVideos.map((video, index) => (
+            <Reveal key={video.id} delay={((index % 4) + 1) * 40}>
+              <VideoCard
+                src={video.url}
+                poster={video.poster}
+                tag={video.tag}
+                title={video.title}
+                description={video.description}
+                clientContext={video.clientContext}
+              />
+            </Reveal>
+          ))}
         </div>
+
+        {/* Call to Action: View All Videos */}
+        <Reveal delay={200} className="mt-12 sm:mt-14 flex justify-center">
+          <Link
+            href="/videos"
+            className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-8 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(228,172,35,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(228,172,35,0.5)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <span>View All Videos</span>
+            <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
       </div>
     </section>
   )
