@@ -11,8 +11,8 @@ const heroTrustedLogos = [
   partnerLogos[3], // Willy
   partnerLogos[6], // Gedion Advertising
   partnerLogos[9], // Prime Real Estate
-  partnerLogos[11], // Rotech
-  partnerLogos[2], // mela express delivery
+  partnerLogos[2], // Rotech
+  partnerLogos[11], // mela express delivery
 ]
 
 // Agency stats

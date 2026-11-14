@@ -457,11 +457,12 @@ export const partnerLogos: ClientLogo[] = [
   { name: "Mela Express Delivery", imageSrc: "/logo/-2147483648_-216814.jpg" },
   { name: "Willy", imageSrc: "/logo/file_000000009504821193699a47cc13c0c1.png" },
   { name: "Mela Packers & Movers", imageSrc: "/logo/-2147483648_-216832.jpg" },
-  { name: "Mela Cleaning Service", imageSrc: "/logo/-2147483648_-216836.jpg" },
+  // { name: "Mela Cleaning Service", imageSrc: "/logo/-2147483648_-216836.jpg" },
   { name: "Gedion Advertising", imageSrc: "/logo/file_00000000467c822f89e2751afd43dd0c.png" },
   { name: "Simple", imageSrc: "/logo/photo_2026-07-27_08-20-14.jpg" },
   { name: "Spark Edge Advertising and Trading", imageSrc: "/logo/IMG_20260921_144333_260.jpg" },
   { name: "Prime Real Estate", imageSrc: "/logo/IMG_2278.PNG" },
   { name: "Globelink Properties", imageSrc: "/logo/-2147483648_-216825.jpg" },
   { name: "Rotech Information Technology", imageSrc: "/logo/rotech.png" },
+  { name: "Allure Essence", imageSrc: "/logo/Artboard.png" },
 ]
