@@ -1,11 +1,31 @@
 "use client"
 
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Play, Volume2, VolumeX, Clapperboard, Share2, Sparkles, ArrowRight } from "lucide-react"
+import {
+  Play,
+  Volume2,
+  VolumeX,
+  Clapperboard,
+  Share2,
+  Sparkles,
+  ArrowRight,
+  Maximize2,
+  X,
+  Film,
+  CheckCircle2,
+} from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { videos, type Video } from "@/data/videos"
+
+export interface VideoModalPayload {
+  video: Video
+  currentTime: number
+  isMuted: boolean
+  wasPlaying: boolean
+  syncBack: (time: number, isPlaying: boolean) => void
+}
 
 export interface VideoCardProps {
   src: string
@@ -15,6 +35,8 @@ export interface VideoCardProps {
   description?: string
   clientContext?: string
   icon?: typeof Clapperboard
+  videoObj?: Video
+  onOpenModal?: (payload: VideoModalPayload) => void
 }
 
 export function VideoCard({
@@ -24,6 +46,8 @@ export function VideoCard({
   title,
   clientContext = "Agurafi Production Showcase",
   icon,
+  videoObj,
+  onOpenModal,
 }: VideoCardProps) {
   const Icon =
     icon ||
@@ -55,11 +79,45 @@ export function VideoCard({
     setIsMuted(!isMuted)
   }
 
+  const handleExpand = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    const currentVideo = videoRef.current
+    const currentTime = currentVideo ? currentVideo.currentTime : 0
+    const wasPlaying = currentVideo ? !currentVideo.paused : isPlaying
+
+    // Immediately pause inline video to prevent duplicate playback & sound
+    if (currentVideo) {
+      currentVideo.pause()
+      setIsPlaying(false)
+    }
+
+    if (onOpenModal && videoObj) {
+      onOpenModal({
+        video: videoObj,
+        currentTime,
+        isMuted,
+        wasPlaying,
+        syncBack: (finalTime: number, shouldResume: boolean) => {
+          if (videoRef.current) {
+            videoRef.current.currentTime = finalTime
+            if (shouldResume) {
+              videoRef.current.play().catch(() => {})
+              setIsPlaying(true)
+            } else {
+              videoRef.current.pause()
+              setIsPlaying(false)
+            }
+          }
+        },
+      })
+    }
+  }
+
   const effectivePoster = poster || src.replace(/\.[^/.]+$/, ".jpg")
 
   return (
     <div className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-[#0a352f]/90 to-[#041d19]/95 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 hover:border-primary/50 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
-      {/* Top Meta Details */}
+      {/* Top Meta Details - No "Real Production" badge, clean expand option */}
       <div className="mb-3.5 flex items-center justify-between border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
           <span className="flex size-7 items-center justify-center rounded-lg bg-primary/20 text-accent">
@@ -67,10 +125,18 @@ export function VideoCard({
           </span>
           <span className="text-xs font-bold text-foreground">{tag}</span>
         </div>
-        <span className="flex items-center gap-1 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold text-accent">
-          <Sparkles className="size-2.5" />
-          Real Production
-        </span>
+
+        {onOpenModal && (
+          <button
+            type="button"
+            onClick={handleExpand}
+            aria-label={`Expand ${title} into theater modal`}
+            className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-muted hover:border-primary/40 hover:bg-primary/10 hover:text-accent transition-all"
+          >
+            <Maximize2 className="size-3" />
+            <span>Expand</span>
+          </button>
+        )}
       </div>
 
       {/* Video Player Display - Equal Heights */}
@@ -140,6 +206,64 @@ export function VideoCard({
 
 export function VideoShowcase({ items = videos }: { items?: Video[] } = {}) {
   const displayVideos = (items || videos).slice(0, 4)
+  const [activeModalPayload, setActiveModalPayload] = useState<VideoModalPayload | null>(null)
+  const modalVideoRef = useRef<HTMLVideoElement>(null)
+
+  // Lock body scroll when modal is open
+  useEffect(() => {
+    if (activeModalPayload) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = ""
+    }
+    return () => {
+      document.body.style.overflow = ""
+    }
+  }, [activeModalPayload])
+
+  // Sync initial currentTime & start playback immediately from the same spot
+  useEffect(() => {
+    if (activeModalPayload && modalVideoRef.current) {
+      const vid = modalVideoRef.current
+      vid.currentTime = activeModalPayload.currentTime || 0
+      vid.muted = activeModalPayload.isMuted
+      vid.play().catch(() => {})
+    }
+  }, [activeModalPayload])
+
+  // Close modal and sync time back to inline card
+  const closeModal = () => {
+    if (!activeModalPayload) return
+    const modalVid = modalVideoRef.current
+    const finalTime = modalVid ? modalVid.currentTime : activeModalPayload.currentTime
+    const wasPlaying = modalVid ? !modalVid.paused : false
+
+    if (modalVid) {
+      modalVid.pause()
+    }
+
+    activeModalPayload.syncBack(finalTime, wasPlaying)
+    setActiveModalPayload(null)
+  }
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeModal()
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [activeModalPayload])
+
+  const handleModalLoadedMetadata = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    if (activeModalPayload) {
+      e.currentTarget.currentTime = activeModalPayload.currentTime || 0
+      e.currentTarget.muted = activeModalPayload.isMuted
+      e.currentTarget.play().catch(() => {})
+    }
+  }
 
   return (
     <section id="work-in-action" className="relative py-20 lg:py-28 overflow-hidden border-t border-white/5">
@@ -150,23 +274,19 @@ export function VideoShowcase({ items = videos }: { items?: Video[] } = {}) {
           alt=""
           fill
           unoptimized
-          className="object-cover object-center opacity-30 lg:opacity-35 scale-105"
+          className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
         <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
-        {/* Alternative Watermark: Cinema Film Reel & Waveform Spectrum */}
-        <div className="absolute -right-12 -bottom-12 w-80 h-80 opacity-[0.06] select-none pointer-events-none text-accent">
-          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className="w-full h-full">
-            <circle cx="100" cy="100" r="80" strokeWidth="2" />
-            <circle cx="100" cy="100" r="28" strokeWidth="2" />
-            <circle cx="100" cy="50" r="14" strokeWidth="1.5" />
-            <circle cx="100" cy="150" r="14" strokeWidth="1.5" />
-            <circle cx="50" cy="100" r="14" strokeWidth="1.5" />
-            <circle cx="150" cy="100" r="14" strokeWidth="1.5" />
-            {/* Film sprockets & radial lines */}
-            <circle cx="100" cy="100" r="8" fill="currentColor" />
-            <line x1="20" y1="100" x2="180" y2="100" strokeWidth="0.75" strokeDasharray="3 3" />
-          </svg>
+        {/* Subtle Brand Logo Watermark */}
+        <div className="absolute -right-16 -bottom-10 size-96 opacity-[0.06] select-none pointer-events-none">
+          <Image
+            src="/images/branding/agurafi-3d-logo.png"
+            alt="Agurafi 3D Logo Watermark"
+            fill
+            unoptimized
+            className="object-contain"
+          />
         </div>
       </div>
 
@@ -190,6 +310,8 @@ export function VideoShowcase({ items = videos }: { items?: Video[] } = {}) {
                 title={video.title}
                 description={video.description}
                 clientContext={video.clientContext}
+                videoObj={video}
+                onOpenModal={(payload) => setActiveModalPayload(payload)}
               />
             </Reveal>
           ))}
@@ -206,6 +328,67 @@ export function VideoShowcase({ items = videos }: { items?: Video[] } = {}) {
           </Link>
         </Reveal>
       </div>
+
+      {/* Lightbox / Video Modal */}
+      {activeModalPayload && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeModalPayload.video.title}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-md animate-in fade-in duration-200"
+          onClick={closeModal}
+        >
+          <div
+            className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#06241f] via-[#041a16] to-[#02100d] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex size-7 items-center justify-center rounded-lg bg-primary/20 text-accent">
+                  <Film className="size-4" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-sm sm:text-base font-bold text-foreground">
+                    {activeModalPayload.video.title}
+                  </h3>
+                  <p className="text-[11px] text-muted">{activeModalPayload.video.clientContext}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={closeModal}
+                aria-label="Close modal"
+                className="flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted hover:bg-white/10 hover:text-foreground transition-all"
+              >
+                <X className="size-4.5" />
+              </button>
+            </div>
+
+            {/* Modal Video Player with Seamless Continued Playback */}
+            <div className="relative flex flex-1 items-center justify-center bg-black/90 p-2 sm:p-4">
+              <video
+                ref={modalVideoRef}
+                src={activeModalPayload.video.url}
+                poster={activeModalPayload.video.poster || activeModalPayload.video.url.replace(/\.[^/.]+$/, ".jpg")}
+                controls
+                playsInline
+                preload="metadata"
+                onLoadedMetadata={handleModalLoadedMetadata}
+                className="max-h-[65vh] w-auto max-w-full aspect-[9/16] rounded-xl object-contain shadow-2xl"
+              />
+            </div>
+
+            {/* Modal Footer Description */}
+            {activeModalPayload.video.description && (
+              <div className="border-t border-white/10 bg-white/[0.02] px-5 py-3.5 text-xs text-muted flex items-start gap-2">
+                <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
+                <span>{activeModalPayload.video.description}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   )
 }

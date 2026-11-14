@@ -70,7 +70,7 @@ export default function ContactPage() {
             alt="Agurafi Digital Studio Background"
             fill
             unoptimized
-            className="object-cover object-center opacity-30 scale-105"
+            className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
           <div className="absolute -top-32 left-1/2 -translate-x-1/2 size-[850px] rounded-full bg-gradient-to-b from-primary/25 via-emerald-700/20 to-transparent blur-[140px]" />

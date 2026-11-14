@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Clapperboard, Sparkles } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
@@ -18,61 +18,116 @@ export default function VideosPage() {
     <>
       <Header />
       <main className="overflow-hidden pt-24 sm:pt-28 lg:pt-32">
-        {/* Videos Page Hero Section */}
-        <section className="relative pb-14 pt-10 lg:pb-20 bg-gradient-to-b from-[#021310] via-[#04201c] to-[#021310] border-b border-white/5">
-          {/* Ambient Glows */}
-          <div
-            className="pointer-events-none absolute left-1/2 top-0 -z-10 size-[650px] -translate-x-1/2 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(228,172,35,0.18), transparent 65%)" }}
-          />
-          <div
-            className="pointer-events-none absolute right-12 bottom-0 -z-10 size-[450px] rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(16,185,129,0.12), transparent 70%)" }}
-          />
+        {/* Videos Page Hero Section with Blurred Showcase Pipeline Background */}
+        <section className="relative pb-16 pt-12 lg:pb-24 border-b border-white/5 overflow-hidden">
+          {/* Dynamic Showcase Background Image with Subtle Depth & Soft Blur */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <Image
+              src="/images/showcase/workflow-pipeline-bg.jpg"
+              alt="Agurafi Video Production Showcase Background"
+              fill
+              priority
+              unoptimized
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#021310] via-[#04201c]/90 to-[#021310]" />
+            <div className="absolute inset-0 bg-radial-[circle_at_50%_35%] from-primary/15 via-transparent to-transparent" />
 
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="mx-auto max-w-3xl text-center">
-              {/* Badge */}
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold text-accent">
-                <Clapperboard className="size-3.5" />
-                <span>Production Portfolio</span>
-                <span className="size-1 rounded-full bg-accent" />
-                <span>10 Featured Works</span>
+            {/* Deep Ambient Lighting & Glows */}
+            <div
+              className="pointer-events-none absolute left-10 top-0 size-[600px] rounded-full"
+              style={{ background: "radial-gradient(circle, rgba(228,172,35,0.18), transparent 65%)" }}
+            />
+            <div
+              className="pointer-events-none absolute right-12 bottom-0 size-[450px] rounded-full"
+              style={{ background: "radial-gradient(circle, rgba(16,185,129,0.14), transparent 70%)" }}
+            />
+
+            {/* Subtle Agurafi 3D Logo Watermark in Background */}
+            <div className="absolute -right-20 top-1/2 -translate-y-1/2 size-96 opacity-[0.06] pointer-events-none select-none">
+              <Image
+                src="/images/branding/agurafi-3d-logo.png"
+                alt="Agurafi 3D Logo Watermark"
+                fill
+                unoptimized
+                className="object-contain"
+              />
+            </div>
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+              {/* Left Column: Heading and Clean Editorial Subtitle */}
+              <Reveal className="lg:col-span-7 text-left">
+                <h1 className="text-balance font-heading text-3xl sm:text-4xl lg:text-[48px] font-extrabold leading-[1.12] text-foreground">
+                  Explore Our <span className="text-gradient-gold">Video Collection</span>
+                </h1>
+
+                <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted/95 max-w-xl">
+                  Discover our full spectrum of cinematic brand stories, 9:16 vertical reels, 3D motion graphics,
+                  and on-location commercial productions engineered to capture attention and scale modern brands.
+                </p>
+              </Reveal>
+
+              {/* Right Column: Hero Agurafi 3D Logo Visual */}
+              <div className="lg:col-span-5 relative flex items-center justify-center lg:justify-end">
+                <Reveal delay={150}>
+                  <div className="group relative flex items-center justify-center">
+                    {/* Radial Atmospheric Glow */}
+                    <div
+                      className="pointer-events-none absolute size-64 sm:size-80 rounded-full opacity-35 blur-[70px] transition-opacity duration-700 group-hover:opacity-55"
+                      style={{ background: "radial-gradient(circle, #e4ac23 0%, rgba(16,185,129,0.3) 55%, transparent 75%)" }}
+                    />
+
+                    {/* 3D Agurafi Brand Visual */}
+                    <div className="relative size-56 sm:size-72 lg:size-80 transition-transform duration-700 ease-out group-hover:scale-105">
+                      <Image
+                        src="/images/branding/agurafi-3d-logo.png"
+                        alt="Agurafi 3D Brand Logo"
+                        fill
+                        priority
+                        unoptimized
+                        className="object-contain drop-shadow-[0_20px_45px_rgba(228,172,35,0.3)] filter"
+                      />
+                    </div>
+                  </div>
+                </Reveal>
               </div>
-
-              <h1 className="text-balance font-heading text-2xl sm:text-3xl lg:text-[42px] font-extrabold leading-tight">
-                Explore Our <span className="text-gradient-gold">Video Collection</span>
-              </h1>
-
-              <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted max-w-2xl mx-auto">
-                Discover our full spectrum of cinematic brand stories, 9:16 vertical reels, 3D motion graphics,
-                and on-location commercial productions engineered to capture attention and scale modern brands.
-              </p>
-            </Reveal>
+            </div>
           </div>
         </section>
 
-        {/* Video Gallery Section with Filter Pills and 3-Column Responsive Grid */}
+        {/* Video Gallery Section with Showcase Pipeline Background & Filter Pills */}
         <VideoGallery />
 
-        {/* Final CTA Section */}
-        <section className="relative py-16 lg:py-24 overflow-hidden border-t border-white/10">
-          <div className="absolute inset-0 -z-10">
+        {/* Final CTA Section with Soft Blurred Background & Agurafi Logo Watermark */}
+        <section className="relative py-20 lg:py-28 overflow-hidden border-t border-white/10">
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <Image
-              src="/images/about/about-studio-bg.jpg"
-              alt="Creative Agency Studio"
+              src="/images/showcase/workflow-pipeline-bg.jpg"
+              alt="Agurafi Digital Workflow Pipeline"
               fill
               unoptimized
-              className="object-cover object-center opacity-25 filter blur-[1px]"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
             <div
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[500px] rounded-full opacity-20 blur-[100px]"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full opacity-20 blur-[130px]"
               style={{ background: "radial-gradient(circle, #e4ac23, transparent 70%)" }}
             />
+            {/* Subtle Brand Logo Watermark */}
+            <div className="absolute -right-20 top-1/2 -translate-y-1/2 size-96 opacity-[0.06] pointer-events-none select-none">
+              <Image
+                src="/images/branding/agurafi-3d-logo.png"
+                alt="Agurafi 3D Logo Watermark"
+                fill
+                unoptimized
+                className="object-contain"
+              />
+            </div>
           </div>
 
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
             <Reveal>
               <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-foreground">
                 Ready to Bring Your <span className="text-gradient-gold">Brand Story to Life?</span>
@@ -103,4 +158,3 @@ export default function VideosPage() {
     </>
   )
 }
-

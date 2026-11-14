@@ -231,8 +231,22 @@ export default function ProductsPage() {
     <>
       <Header />
       <main className="overflow-hidden pt-24 sm:pt-28 lg:pt-32">
-        {/* Products Hero with Rich Emerald-Obsidian Gradient Background */}
-        <section className="relative pb-16 pt-10 lg:pb-20 bg-gradient-to-b from-[#021310] via-[#04201c] to-[#021310] border-b border-white/5">
+        {/* Products Hero with Subtle Blurred Showcase Background */}
+        <section className="relative pb-16 pt-10 lg:pb-20 border-b border-white/5 overflow-hidden">
+          {/* Dynamic Showcase Background with Soft Blur */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <Image
+              src="/images/showcase/workflow-pipeline-bg.jpg"
+              alt="Agurafi Digital Products Background"
+              fill
+              priority
+              unoptimized
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#021310] via-[#04201c]/90 to-[#021310]" />
+            <div className="absolute inset-0 bg-radial-[circle_at_50%_35%] from-primary/15 via-transparent to-transparent" />
+          </div>
+
           {/* Ambient Glows */}
           <div
             className="pointer-events-none absolute left-1/2 top-0 -z-10 size-[650px] -translate-x-1/2 rounded-full"
@@ -294,7 +308,7 @@ export default function ProductsPage() {
               alt=""
               fill
               unoptimized
-              className="object-cover object-center opacity-30 lg:opacity-35 scale-105"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
             <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
@@ -397,7 +411,7 @@ export default function ProductsPage() {
               alt="Agurafi Enterprise Pipeline"
               fill
               unoptimized
-              className="object-cover object-center opacity-30 scale-105"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
             
@@ -491,7 +505,7 @@ export default function ProductsPage() {
               alt="Agurafi Digital Workflow Pipeline"
               fill
               unoptimized
-              className="object-cover object-center opacity-35 scale-105"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
             <div

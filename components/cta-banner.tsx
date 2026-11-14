@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 
@@ -17,13 +18,13 @@ export function CtaBanner() {
             <p className="mx-auto mt-5 max-w-xl text-pretty text-[17px] leading-relaxed text-muted">
               Tell us your goals, and we will create a strategic roadmap for your growth.
             </p>
-            <a
-              href="#contact"
+            <Link
+              href="/contact"
               className="animate-pulse-glow mt-10 inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-10 py-4 text-[15.5px] font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
             >
               Contact Us
               <ArrowRight className="size-4" />
-            </a>
+            </Link>
           </div>
         </div>
       </Reveal>

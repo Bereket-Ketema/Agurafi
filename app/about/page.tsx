@@ -68,8 +68,22 @@ export default function AboutPage() {
     <>
       <Header />
       <main className="overflow-hidden pt-24 sm:pt-28 lg:pt-32">
-        {/* About Hero Section with Rich Emerald-Obsidian Gradient Background */}
-        <section className="relative pb-16 pt-10 lg:pb-24 bg-gradient-to-b from-[#021310] via-[#04201c] to-[#021310] border-b border-white/5">
+        {/* About Hero Section with Subtle Blurred Showcase Background */}
+        <section className="relative pb-16 pt-10 lg:pb-24 border-b border-white/5 overflow-hidden">
+          {/* Dynamic Showcase Background with Soft Blur */}
+          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <Image
+              src="/images/showcase/workflow-pipeline-bg.jpg"
+              alt="Agurafi Digital About Background"
+              fill
+              priority
+              unoptimized
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#021310] via-[#04201c]/90 to-[#021310]" />
+            <div className="absolute inset-0 bg-radial-[circle_at_50%_35%] from-primary/15 via-transparent to-transparent" />
+          </div>
+
           {/* Ambient Glows */}
           <div
             className="pointer-events-none absolute left-1/2 top-0 -z-10 size-[650px] -translate-x-1/2 rounded-full"
@@ -132,7 +146,7 @@ export default function AboutPage() {
               alt=""
               fill
               unoptimized
-              className="object-cover object-center opacity-30 lg:opacity-35 scale-105"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
             <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
@@ -223,8 +237,8 @@ export default function AboutPage() {
                     <div className="mt-8 border-t border-white/10 pt-6">
                       <div className="relative h-28 w-full overflow-hidden rounded-xl border border-white/10 shadow-lg group-hover:border-primary/40 transition-colors">
                         <Image
-                          src="/images/about/agurafi-digital-vision.jpg"
-                          alt="Agurafi Digital Creative Headquarters & Strategy Hub"
+                          src="/images/hero/creative-agency-team.jpg"
+                          alt="Agurafi Digital Strategy Team & Studio"
                           fill
                           unoptimized
                           className="object-cover object-center brightness-95 group-hover:scale-105 transition-transform duration-700"
@@ -233,7 +247,7 @@ export default function AboutPage() {
                         <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
                           <div className="flex items-center gap-1.5 text-xs font-semibold">
                             <span className="size-1.5 rounded-full bg-accent" />
-                            <span>Agurafi Digital Strategy Hub</span>
+                            <span>Agurafi Strategy &amp; Creative Team</span>
                           </div>
                           <span className="text-[10px] font-mono text-white/90 bg-black/70 px-2 py-0.5 rounded border border-white/15">
                             Addis Ababa &bull; Global
@@ -256,7 +270,7 @@ export default function AboutPage() {
                 alt="Agurafi Studio Workflow"
                 fill
                 unoptimized
-                className="object-cover object-center opacity-30 scale-105"
+                className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
               <div className="absolute inset-0 bg-radial-[circle_at_50%_40%] from-primary/10 via-transparent to-transparent" />
@@ -323,7 +337,7 @@ export default function AboutPage() {
               alt=""
               fill
               unoptimized
-              className="object-cover object-center opacity-30 lg:opacity-35 scale-105"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
             <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
@@ -421,7 +435,7 @@ export default function AboutPage() {
               alt=""
               fill
               unoptimized
-              className="object-cover object-center opacity-30 lg:opacity-35 scale-105"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
             <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
@@ -474,20 +488,30 @@ export default function AboutPage() {
 
         {/* Ready to Discuss - Open Editorial Studio Aesthetic (No Enclosed Box) */}
         <section className="relative py-20 lg:py-28 overflow-hidden border-t border-white/10">
-          {/* Studio Ambient Background Image with Dark Emerald/Obsidian Overlay */}
-          <div className="absolute inset-0 -z-10">
+          {/* Showcase Pipeline Ambient Background Image with Dark Emerald/Obsidian Overlay */}
+          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             <Image
-              src="/images/about/about-studio-bg.jpg"
-              alt="Creative Agency Studio Aesthetic"
+              src="/images/showcase/workflow-pipeline-bg.jpg"
+              alt="Agurafi Digital Workflow Pipeline"
               fill
               unoptimized
-              className="object-cover object-center opacity-30 brightness-75 filter blur-[1px]"
+              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/85 to-background" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
             <div
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full opacity-20 blur-[120px]"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full opacity-20 blur-[130px]"
               style={{ background: "radial-gradient(circle, #e4ac23, transparent 70%)" }}
             />
+            {/* Subtle Brand Logo Watermark */}
+            <div className="absolute -right-20 top-1/2 -translate-y-1/2 size-96 opacity-[0.06] pointer-events-none select-none">
+              <Image
+                src="/images/branding/agurafi-3d-logo.png"
+                alt="Agurafi 3D Logo Watermark"
+                fill
+                unoptimized
+                className="object-contain"
+              />
+            </div>
           </div>
 
           <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">

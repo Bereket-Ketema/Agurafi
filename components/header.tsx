@@ -26,7 +26,7 @@ export function Header() {
     }
   }, [menuOpen])
 
-  const headerNavLinks = navLinks.filter((link) => link.href !== "/contact")
+  const headerNavLinks = navLinks
 
   return (
     <header

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import Image from "next/image"
 import {
   Play,
   Volume2,
@@ -27,9 +28,18 @@ const CATEGORIES = [
 
 type Category = (typeof CATEGORIES)[number]
 
+export interface VideoGalleryModalPayload {
+  video: Video
+  currentTime: number
+  isMuted: boolean
+  wasPlaying: boolean
+  syncBack: (time: number, isPlaying: boolean) => void
+}
+
 export function VideoGallery() {
   const [selectedCategory, setSelectedCategory] = useState<Category>("All Videos")
-  const [activeModalVideo, setActiveModalVideo] = useState<Video | null>(null)
+  const [activeModalPayload, setActiveModalPayload] = useState<VideoGalleryModalPayload | null>(null)
+  const modalVideoRef = useRef<HTMLVideoElement>(null)
 
   // Filter videos based on selected category
   const filteredVideos =
@@ -39,7 +49,7 @@ export function VideoGallery() {
 
   // Lock body scroll when modal is open
   useEffect(() => {
-    if (activeModalVideo) {
+    if (activeModalPayload) {
       document.body.style.overflow = "hidden"
     } else {
       document.body.style.overflow = ""
@@ -47,21 +57,86 @@ export function VideoGallery() {
     return () => {
       document.body.style.overflow = ""
     }
-  }, [activeModalVideo])
+  }, [activeModalPayload])
+
+  // Sync initial currentTime & start playback immediately from the same spot
+  useEffect(() => {
+    if (activeModalPayload && modalVideoRef.current) {
+      const vid = modalVideoRef.current
+      vid.currentTime = activeModalPayload.currentTime || 0
+      vid.muted = activeModalPayload.isMuted
+      vid.play().catch(() => {})
+    }
+  }, [activeModalPayload])
+
+  // Close modal and sync time back to inline card
+  const closeModal = () => {
+    if (!activeModalPayload) return
+    const modalVid = modalVideoRef.current
+    const finalTime = modalVid ? modalVid.currentTime : activeModalPayload.currentTime
+    const wasPlaying = modalVid ? !modalVid.paused : false
+
+    if (modalVid) {
+      modalVid.pause()
+    }
+
+    activeModalPayload.syncBack(finalTime, wasPlaying)
+    setActiveModalPayload(null)
+  }
 
   // Close modal on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setActiveModalVideo(null)
+        closeModal()
       }
     }
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [])
+  }, [activeModalPayload])
+
+  const handleModalLoadedMetadata = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    if (activeModalPayload) {
+      e.currentTarget.currentTime = activeModalPayload.currentTime || 0
+      e.currentTarget.muted = activeModalPayload.isMuted
+      e.currentTarget.play().catch(() => {})
+    }
+  }
 
   return (
-    <section className="relative py-12 lg:py-16">
+    <section className="relative py-12 lg:py-20 overflow-hidden">
+      {/* Dynamic Background Image & Depth Overlay */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <Image
+          src="/images/showcase/workflow-pipeline-bg.jpg"
+          alt="Agurafi Video Portfolio Background"
+          fill
+          unoptimized
+          className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#021310] via-[#04201c]/90 to-[#021310]" />
+        <div className="absolute inset-0 bg-radial-[circle_at_50%_35%] from-primary/15 via-transparent to-transparent" />
+        {/* Subtle Brand Logo Watermarks */}
+        <div className="absolute -left-20 top-1/4 size-96 opacity-[0.05] pointer-events-none select-none">
+          <Image
+            src="/images/branding/agurafi-3d-logo.png"
+            alt="Agurafi 3D Logo Watermark"
+            fill
+            unoptimized
+            className="object-contain"
+          />
+        </div>
+        <div className="absolute -right-20 bottom-1/4 size-96 opacity-[0.05] pointer-events-none select-none">
+          <Image
+            src="/images/branding/agurafi-3d-logo.png"
+            alt="Agurafi 3D Logo Watermark"
+            fill
+            unoptimized
+            className="object-contain"
+          />
+        </div>
+      </div>
+
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Category Filter Pills */}
         <div className="mb-10 sm:mb-14 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
@@ -107,21 +182,21 @@ export function VideoGallery() {
             <Reveal key={video.id} delay={((index % 3) + 1) * 50}>
               <GalleryCard
                 video={video}
-                onOpenModal={() => setActiveModalVideo(video)}
+                onOpenModal={(payload) => setActiveModalPayload(payload)}
               />
             </Reveal>
           ))}
         </div>
       </div>
 
-      {/* Lightbox / Video Modal */}
-      {activeModalVideo && (
+      {/* Lightbox / Video Modal with Continuous Playback Sync */}
+      {activeModalPayload && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={activeModalVideo.title}
+          aria-label={activeModalPayload.video.title}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 sm:p-6 backdrop-blur-md animate-in fade-in duration-200"
-          onClick={() => setActiveModalVideo(null)}
+          onClick={closeModal}
         >
           <div
             className="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-b from-[#06241f] via-[#041a16] to-[#02100d] shadow-2xl"
@@ -135,14 +210,14 @@ export function VideoGallery() {
                 </span>
                 <div>
                   <h3 className="font-heading text-sm sm:text-base font-bold text-foreground">
-                    {activeModalVideo.title}
+                    {activeModalPayload.video.title}
                   </h3>
-                  <p className="text-[11px] text-muted">{activeModalVideo.clientContext}</p>
+                  <p className="text-[11px] text-muted">{activeModalPayload.video.clientContext}</p>
                 </div>
               </div>
               <button
                 type="button"
-                onClick={() => setActiveModalVideo(null)}
+                onClick={closeModal}
                 aria-label="Close modal"
                 className="flex size-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-muted hover:bg-white/10 hover:text-foreground transition-all"
               >
@@ -150,24 +225,25 @@ export function VideoGallery() {
               </button>
             </div>
 
-            {/* Modal Video Player with Full Controls */}
+            {/* Modal Video Player with Seamless Continued Playback */}
             <div className="relative flex flex-1 items-center justify-center bg-black/90 p-2 sm:p-4">
               <video
-                src={activeModalVideo.url}
-                poster={activeModalVideo.poster || activeModalVideo.url.replace(/\.[^/.]+$/, ".jpg")}
+                ref={modalVideoRef}
+                src={activeModalPayload.video.url}
+                poster={activeModalPayload.video.poster || activeModalPayload.video.url.replace(/\.[^/.]+$/, ".jpg")}
                 controls
-                autoPlay
                 playsInline
                 preload="metadata"
+                onLoadedMetadata={handleModalLoadedMetadata}
                 className="max-h-[65vh] w-auto max-w-full aspect-[9/16] rounded-xl object-contain shadow-2xl"
               />
             </div>
 
             {/* Modal Footer Description */}
-            {activeModalVideo.description && (
+            {activeModalPayload.video.description && (
               <div className="border-t border-white/10 bg-white/[0.02] px-5 py-3.5 text-xs text-muted flex items-start gap-2">
                 <CheckCircle2 className="size-4 text-primary shrink-0 mt-0.5" />
-                <span>{activeModalVideo.description}</span>
+                <span>{activeModalPayload.video.description}</span>
               </div>
             )}
           </div>
@@ -179,7 +255,7 @@ export function VideoGallery() {
 
 interface GalleryCardProps {
   video: Video
-  onOpenModal: () => void
+  onOpenModal: (payload: VideoGalleryModalPayload) => void
 }
 
 function GalleryCard({ video, onOpenModal }: GalleryCardProps) {
@@ -203,6 +279,38 @@ function GalleryCard({ video, onOpenModal }: GalleryCardProps) {
     if (!videoRef.current) return
     videoRef.current.muted = !isMuted
     setIsMuted(!isMuted)
+  }
+
+  const handleExpand = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    const currentVideo = videoRef.current
+    const currentTime = currentVideo ? currentVideo.currentTime : 0
+    const wasPlaying = currentVideo ? !currentVideo.paused : isPlaying
+
+    // Immediately pause inline video so only one video plays
+    if (currentVideo) {
+      currentVideo.pause()
+      setIsPlaying(false)
+    }
+
+    onOpenModal({
+      video,
+      currentTime,
+      isMuted,
+      wasPlaying,
+      syncBack: (finalTime: number, shouldResume: boolean) => {
+        if (videoRef.current) {
+          videoRef.current.currentTime = finalTime
+          if (shouldResume) {
+            videoRef.current.play().catch(() => {})
+            setIsPlaying(true)
+          } else {
+            videoRef.current.pause()
+            setIsPlaying(false)
+          }
+        }
+      },
+    })
   }
 
   const poster = video.poster || video.url.replace(/\.[^/.]+$/, ".jpg")
@@ -229,10 +337,7 @@ function GalleryCard({ video, onOpenModal }: GalleryCardProps) {
 
         <button
           type="button"
-          onClick={(e) => {
-            e.stopPropagation()
-            onOpenModal()
-          }}
+          onClick={handleExpand}
           aria-label={`Expand ${video.title} into theater modal`}
           className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-muted hover:border-primary/40 hover:bg-primary/10 hover:text-accent transition-all"
         >
@@ -320,4 +425,3 @@ function GalleryCard({ video, onOpenModal }: GalleryCardProps) {
     </div>
   )
 }
-
