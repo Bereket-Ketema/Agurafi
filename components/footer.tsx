@@ -8,7 +8,7 @@ const socialLinks = [
   {
     icon: Mail,
     label: "Email Agurafi",
-    href: "mailto:Agurafidigitalmarketing@gmail.com",
+    href: "mailto:agurafidigtalmarketing@gmail.com",
     containerClass: "bg-[#EA4335] text-white hover:scale-105 transition-transform shadow-md",
   },
   {
@@ -109,10 +109,10 @@ export function Footer() {
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 size-4 shrink-0 text-[#EA4335]" />
                 <a
-                  href="mailto:Agurafidigitalmarketing@gmail.com"
+                  href="mailto:agurafidigtalmarketing@gmail.com"
                   className="hover:text-primary transition-colors break-all"
                 >
-                  Agurafidigitalmarketing@gmail.com
+                  agurafidigtalmarketing@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

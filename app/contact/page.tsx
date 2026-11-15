@@ -18,8 +18,8 @@ const contactChannels = [
     icon: Mail,
     title: "Email Us",
     description: "Send inquiries, RFP briefs, or project notes directly to our team.",
-    value: "Agurafidigitalmarketing@gmail.com",
-    href: "mailto:Agurafidigitalmarketing@gmail.com",
+    value: "agurafidigtalmarketing@gmail.com",
+    href: "mailto:agurafidigtalmarketing@gmail.com",
   },
   {
     icon: Phone,
