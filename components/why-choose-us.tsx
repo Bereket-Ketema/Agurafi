@@ -41,23 +41,62 @@ export function WhyChooseUs() {
         {/* Medco Analytics Architectural Hub-and-Spoke Grid */}
         <div className="relative w-full max-w-5xl mx-auto flex flex-col lg:flex-row items-center mt-10 lg:mt-16 pb-6 lg:pb-0">
           
-          {/* SVG Connecting Branch Lines (Desktop: Connects Hub to 4 Sharp Rows) */}
+          {/* SVG Connecting Branch Lines with Solid Non-Broken Lines & Thin Slow Flowing Light */}
           <div className="hidden lg:block absolute inset-0 z-0 pointer-events-none w-full h-[620px] top-0">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full">
-              {/* Subtle Guide Lines */}
-              <g className="text-primary/20" fill="none" stroke="currentColor" strokeWidth="0.5" vectorEffect="non-scaling-stroke" strokeLinecap="round">
+              <defs>
+                <linearGradient id="flowGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#e4ac23" stopOpacity="0.25" />
+                  <stop offset="50%" stopColor="#ffd868" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#10b981" stopOpacity="0.85" />
+                </linearGradient>
+              </defs>
+              <style>{`
+                @keyframes branchFlowTogether {
+                  0% {
+                    stroke-dashoffset: 140;
+                    opacity: 0;
+                  }
+                  8% {
+                    opacity: 1;
+                  }
+                  38% {
+                    stroke-dashoffset: 0;
+                    opacity: 1;
+                  }
+                  48% {
+                    stroke-dashoffset: 0;
+                    opacity: 0;
+                  }
+                  100% {
+                    stroke-dashoffset: 0;
+                    opacity: 0;
+                  }
+                }
+                .flow-beam-sync {
+                  stroke-dasharray: 22 130;
+                  animation: branchFlowTogether 5.5s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+                }
+              `}</style>
+
+              {/* Solid Non-Broken Base Guide Lines from Main Branch */}
+              <g className="text-primary/25" fill="none" stroke="currentColor" strokeWidth="0.8" vectorEffect="non-scaling-stroke" strokeLinecap="round">
                 <path d="M 28,45.4 C 38,45.4 42,12.5 54,12.5" />
                 <path d="M 28,45.4 C 38,45.4 42,37.5 54,37.5" />
                 <path d="M 28,45.4 C 38,45.4 42,62.5 54,62.5" />
                 <path d="M 28,45.4 C 38,45.4 42,87.5 54,87.5" />
               </g>
-              {/* Flowing Highlight Branch Lines */}
-              <g className="text-primary/75 drop-shadow-[0_0_8px_rgba(228,172,35,0.7)]" fill="none" stroke="currentColor" strokeWidth="0.35" vectorEffect="non-scaling-stroke" strokeLinecap="round">
-                <path d="M 28,45.4 C 38,45.4 42,12.5 54,12.5" strokeDasharray="3 3" />
-                <path d="M 28,45.4 C 38,45.4 42,37.5 54,37.5" />
-                <path d="M 28,45.4 C 38,45.4 42,62.5 54,62.5" />
-                <path d="M 28,45.4 C 38,45.4 42,87.5 54,87.5" strokeDasharray="3 3" />
+
+              {/* Thin, Fine Light Beam that Passes Together Slowly Across All Branches */}
+              <g fill="none" stroke="url(#flowGlow)" strokeWidth="1.1" vectorEffect="non-scaling-stroke" strokeLinecap="round" className="drop-shadow-[0_0_6px_rgba(228,172,35,0.7)]">
+                <path d="M 28,45.4 C 38,45.4 42,12.5 54,12.5" className="flow-beam-sync" />
+                <path d="M 28,45.4 C 38,45.4 42,37.5 54,37.5" className="flow-beam-sync" />
+                <path d="M 28,45.4 C 38,45.4 42,62.5 54,62.5" className="flow-beam-sync" />
+                <path d="M 28,45.4 C 38,45.4 42,87.5 54,87.5" className="flow-beam-sync" />
               </g>
+
+              {/* Subtle Origin Node at Main Hub */}
+              <circle cx="28" cy="45.4" r="1.2" fill="#e4ac23" className="drop-shadow-[0_0_5px_#e4ac23]" />
             </svg>
           </div>
 

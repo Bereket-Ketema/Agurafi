@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, CheckCircle2, AlertCircle, Sparkles } from "lucide-react"
+import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
@@ -65,8 +65,8 @@ export default function ServicesPage() {
                       className="group flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-xs font-medium text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/15 hover:text-accent shadow-sm"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-white/10 text-[10px] font-bold text-accent transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                          0{index + 1}
+                        <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-white/10 text-accent transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                          <service.icon className="size-3.5" />
                         </span>
                         <span className="truncate">{service.title.split("(")[0].trim()}</span>
                       </div>
@@ -182,7 +182,7 @@ export default function ServicesPage() {
                             {service.solution && (
                               <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-3.5">
                                 <div className="flex items-start gap-2">
-                                  <Sparkles className="mt-0.5 size-4 shrink-0 text-accent" />
+                                  <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" />
                                   <div>
                                     <h3 className="text-[11px] font-bold uppercase tracking-wider text-accent">
                                       Agurafi Solution
@@ -218,7 +218,7 @@ export default function ServicesPage() {
                             <div className="mt-4 rounded-xl border border-primary/25 bg-gradient-to-r from-primary/[0.08] to-transparent p-4">
                               <div className="flex items-center justify-between mb-2">
                                 <span className="text-[11px] font-bold uppercase tracking-wider text-accent flex items-center gap-1.5">
-                                  <Sparkles className="size-3 text-primary" />
+                                  <CheckCircle2 className="size-3 text-primary" />
                                   Production &amp; Output Capabilities
                                 </span>
                                 <span className="text-[10px] font-mono text-muted">4K UHD / 1080p 60FPS</span>
